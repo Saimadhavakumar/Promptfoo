@@ -1,0 +1,25 @@
+{
+  "name": "ragguard-promptfoo-eval",
+  "version": "1.0.0",
+  "description": "Autonomous Promptfoo QA Evaluation & AI Red Teaming Suite for RAG Systems",
+  "scripts": {
+    "eval": "npx promptfoo eval -c promptfooconfig.yaml",
+    "eval:security": "npx promptfoo eval -c promptfoo_security.yaml",
+    "eval:all": "npx promptfoo eval -c promptfooconfig.yaml && npx promptfoo eval -c promptfoo_security.yaml",
+    "view": "npx promptfoo view"
+  },
+  "keywords": [
+    "promptfoo",
+    "rag",
+    "evaluation",
+    "red-teaming",
+    "llm-security",
+    "ai-qa",
+    "quality-gates"
+  ],
+  "author": "SAI MADHAVA KUMAR KENGAM",
+  "license": "MIT",
+  "devDependencies": {
+    "promptfoo": "^0.111.0"
+  }
+}
