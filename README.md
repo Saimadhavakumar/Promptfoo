@@ -72,28 +72,39 @@ sequenceDiagram
 git clone https://github.com/Saimadhavakumar/Promptfoo.git
 cd Promptfoo
 
-# Install Python dependencies
+# Install Node.js (Promptfoo) & Python dependencies
+npm install
 pip install -r requirements.txt
 
 # (Optional) Copy environment config if RAG is on a custom host
 copy .env.example .env
 ```
 
-### 3. Run Quality & Retrieval Evaluations
+### 3. Ingest Documents in the Target RAG Service (If Not Already Indexed)
+Before running evaluations, ensure PDFs are indexed in the RAG service (via Swagger `http://127.0.0.1:8000/docs` using `POST /api/v1/ingest/upload` for multi-PDF uploads or `POST /api/v1/ingest` for a directory).
+
+### 4. Run Quality & Retrieval Evaluations
 ```cmd
-npx promptfoo eval -c promptfooconfig.yaml
+npm run eval
+# or directly: npx promptfoo eval -c promptfooconfig.yaml
 ```
 
-### 4. Run AI Security & Red Teaming Audits
+### 5. Run AI Security & Red Teaming Audits
 ```cmd
-npx promptfoo eval -c promptfoo_security.yaml
+npm run eval:security
+# or directly: npx promptfoo eval -c promptfoo_security.yaml
 ```
 
-### 5. Launch Interactive Promptfoo Web UI
+### 6. Run Both Suites & Launch Interactive Promptfoo Web UI
 View test diffs, token metrics, latency, and assertion outcomes in your browser:
 ```cmd
-npx promptfoo view
+npm run eval:all
+npm run view
 ```
+
+> [!NOTE]
+> - **Mock vs. Real LLM:** `DEV-003` (*Unanswerable Out-of-Domain Refusal*) asserts `"not have sufficient information"`. When the target RAG service runs with `LLM_PROVIDER=mock`, it returns the top retrieved chunk snippet rather than refusing—set `LLM_PROVIDER=openai` (or `groq`) with an API key in the RAG service's `.env` for full refusal evaluation.
+> - **Custom PDF Datasets:** [`promptfooconfig.yaml`](promptfooconfig.yaml) includes DevOps benchmark assertions by default; update or append test cases under `tests:` when testing custom document sets (such as multi-PDF healthcare corpora).
 
 ---
 
